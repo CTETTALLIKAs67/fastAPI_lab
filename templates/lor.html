@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Архив Империума — шпаргалка по фракциям вселенной Warhammer 40,000: символика, титульные места, персонажи, сильные и слабые стороны, роль в лоре. Фанатская страница.">
+<title>Лор — Шпаргалка по фракциям — Империум</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07070a;
+    --panel:#12101a;
+    --gold:#c9a23a;
+    --gold-2:#f0d47a;
+    --gold-dim:rgba(212,175,55,.45);
+    --blood:#8c1212;
+    --blood-2:#a81a1a;
+    --bone:#e9dfc7;
+    --ash:#9a917c;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:hidden}
+  body{
+    margin:0;
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif;
+    color:var(--bone);
+    background:
+      radial-gradient(1200px 620px at 50% -12%, rgba(212,175,55,.09), transparent 60%),
+      radial-gradient(900px 520px at 50% 118%, rgba(140,18,18,.12), transparent 62%),
+      var(--bg);
+    min-height:100vh;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:repeating-linear-gradient(45deg, rgba(212,175,55,.02) 0 2px, transparent 2px 7px);
+  }
+  ::selection{background:var(--gold);color:#0a0a0a}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:10;
+    display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap;
+    padding:.7rem clamp(1rem,3vw,2.2rem);
+    background:linear-gradient(180deg,#100e16 0%,#08080c 100%);
+    border-bottom:1px solid var(--gold-dim);
+    box-shadow:0 6px 24px rgba(0,0,0,.55);
+  }
+  .brand{
+    display:inline-flex;align-items:center;gap:.6rem;
+    color:var(--gold-2);text-decoration:none;
+    font-family:'Cinzel',Georgia,serif;font-weight:700;
+    font-size:clamp(.8rem,2vw,1.02rem);letter-spacing:.3em;text-transform:uppercase;
+  }
+  .brand .aquila{width:clamp(54px,9vw,86px);height:auto;flex:none}
+  .nav{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;justify-content:center}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;
+    padding:.6rem 1.3rem;cursor:pointer;
+    font-family:'Cinzel',Georgia,serif;font-weight:600;
+    font-size:clamp(.66rem,1.5vw,.8rem);letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold-2);background:rgba(212,175,55,.06);
+    border:1px solid var(--gold-dim);
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+    transition:background .25s,color .25s,filter .25s;
+  }
+  .btn:hover{
+    color:#0a0a0a;
+    background:linear-gradient(180deg,#f0d47a,#c9a23a);
+    filter:drop-shadow(0 0 7px rgba(240,212,122,.45));
+  }
+  .btn--blood{
+    color:#f3e6c8;
+    background:linear-gradient(180deg,var(--blood-2),#570a0a);
+    border-color:rgba(240,212,122,.75);
+  }
+  .btn--blood:hover{
+    color:#fff6df;
+    background:linear-gradient(180deg,#b81f1f,#6d0d0d);
+    filter:drop-shadow(0 0 8px rgba(168,26,26,.55));
+  }
+  .btn--lg{padding:.95rem 2.1rem;font-size:clamp(.78rem,2vw,.95rem);letter-spacing:.26em}
+  .btn.is-active{color:#0a0a0a;background:linear-gradient(180deg,#f0d47a,#c9a23a)}
+  .btn:focus-visible{outline:2px dashed var(--gold-2);outline-offset:3px}
+
+  /* ---------- page frame ---------- */
+  .page{
+    position:relative;z-index:1;
+    max-width:1120px;margin:0 auto;
+    padding:clamp(2.2rem,5vh,3.6rem) clamp(1rem,4vw,2rem) 0;
+    overflow:hidden;
+  }
+  .content{position:relative;z-index:1}
+  .watermark{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;color:var(--bone);opacity:.055;
+  }
+  .watermark svg{width:min(80vw,740px);height:auto}
+
+  .kicker{
+    position:relative;z-index:1;
+    display:flex;align-items:center;gap:.9rem;
+    font-family:'Cinzel',Georgia,serif;font-weight:600;
+    color:var(--gold);letter-spacing:.5em;text-transform:uppercase;
+    font-size:clamp(.6rem,1.6vw,.76rem);margin:0;
+  }
+  .kicker::before,.kicker::after{
+    content:"";width:clamp(28px,9vw,72px);height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold));
+  }
+  .kicker::after{transform:scaleX(-1)}
+
+  .site-head{margin:0 0 clamp(1.2rem,3vw,2rem);text-align:center}
+  .site-head .kicker{justify-content:center}
+  .site-title{
+    margin:.9rem 0 0;font-family:'Cinzel',Georgia,serif;font-weight:700;
+    color:var(--gold-2);letter-spacing:.14em;text-transform:uppercase;
+    font-size:clamp(1.35rem,4.6vw,2.3rem);
+    text-shadow:0 0 22px rgba(212,175,55,.3);
+  }
+  .site-title span{color:var(--ash);font-weight:400}
+  .site-sub{
+    max-width:72ch;margin:1rem auto 0;color:var(--ash);font-style:italic;
+    font-size:clamp(.92rem,2.2vw,1.06rem);line-height:1.75;
+  }
+
+  /* ---------- faction index (chip nav) ---------- */
+  .chipnav{
+    position:relative;z-index:1;
+    display:flex;gap:.55rem;overflow-x:auto;padding:.8rem 2px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);
+  }
+  .chipnav::-webkit-scrollbar{display:none}
+  .chip-btn{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;
+    font-family:'Cinzel',Georgia,serif;font-weight:600;
+    font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold-2);background:rgba(212,175,55,.06);
+    border:1px solid var(--gold-dim);
+    padding:.55rem .95rem;
+    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+    transition:background .25s,color .25s;
+  }
+  .chip-btn::before{
+    content:"";width:6px;height:6px;flex:none;
+    background:var(--acc,var(--gold));transform:rotate(45deg);
+  }
+  .chip-btn:hover{background:rgba(212,175,55,.16);color:#fff6df}
+  .chip-btn.active{color:#0a0a0a;background:linear-gradient(180deg,#f0d47a,#c9a23a)}
+  .chip-btn.active::before{background:#0a0a0a}
+  .chip-btn:focus-visible{outline:2px dashed var(--gold-2);outline-offset:3px}
+
+  /* ---------- carousel ---------- */
+  .carousel{position:relative;overflow:hidden;transition:height .35s ease;margin-top:.8rem}
+  .track{display:flex;align-items:flex-start;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+  .slide{flex:0 0 100%;min-width:100%;display:flex}
+
+  /* card = imperial edict panel */
+  .card{
+    position:relative;width:100%;max-width:980px;margin:0 auto;
+    padding:clamp(1.8rem,4.5vw,3rem) clamp(1.2rem,4vw,2.8rem);
+    background:linear-gradient(180deg,rgba(23,20,30,.93),rgba(11,10,16,.96));
+    border:1px solid var(--gold-dim);
+    box-shadow:0 24px 70px rgba(0,0,0,.65), inset 0 0 70px rgba(212,175,55,.05);
+    display:flex;flex-direction:column;gap:clamp(1rem,2.4vw,1.4rem);
+  }
+  .card::before,.card::after{
+    content:"";position:absolute;width:36px;height:36px;border:2px solid var(--gold);
+    pointer-events:none;
+  }
+  .card::before{top:10px;left:10px;border-right:none;border-bottom:none}
+  .card::after{bottom:10px;right:10px;border-left:none;border-top:none}
+
+  .card-head{display:flex;align-items:center;gap:clamp(.9rem,2.5vw,1.4rem);flex-wrap:wrap}
+  .badge{
+    flex:0 0 auto;width:clamp(56px,9vw,72px);height:clamp(56px,9vw,72px);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--acc,var(--gold));
+    background:radial-gradient(circle at 35% 30%, rgba(212,175,55,.14), rgba(9,8,13,.9) 72%);
+    border:1.5px solid var(--acc,var(--gold));
+    box-shadow:0 0 18px rgba(212,175,55,.3);
+    box-shadow:0 0 18px color-mix(in srgb,var(--acc,#c9a23a) 40%,transparent);
+  }
+  .badge svg{width:52%;height:52%}
+  .title-wrap{flex:1 1 auto;min-width:200px;text-align:left}
+  .card-head h2{
+    margin:0;font-family:'Cinzel',Georgia,serif;font-weight:700;
+    color:var(--gold-2);letter-spacing:.14em;text-transform:uppercase;
+    font-size:clamp(1.02rem,3vw,1.5rem);
+    text-shadow:0 0 22px rgba(212,175,55,.3);
+  }
+  .en{
+    margin:.35rem 0 0;color:var(--ash);
+    font-family:'Cinzel',Georgia,serif;font-weight:400;
+    font-size:clamp(.66rem,1.7vw,.78rem);letter-spacing:.26em;text-transform:uppercase;
+  }
+  .tagline{
+    flex:0 1 auto;align-self:center;text-align:right;margin:0;
+    font-style:italic;color:var(--acc,var(--gold-2));
+    font-size:clamp(.9rem,2.2vw,1.06rem);
+  }
+
+  .sym{
+    margin:0;text-align:left;
+    color:var(--bone);font-size:clamp(.92rem,2.2vw,1.02rem);line-height:1.75;
+    border-left:3px solid var(--acc,var(--gold));
+    padding:.2rem 0 .2rem 1rem;
+  }
+  .sym b{color:var(--gold-2)}
+
+  /* image band */
+  .band{
+    position:relative;margin:0;overflow:hidden;
+    border:1px solid rgba(212,175,55,.4);
+    aspect-ratio:16/8;background:#0e0c12;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);
+  }
+  .band img{width:100%;height:100%;object-fit:cover;display:block}
+  .band figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:30px 14px 10px;
+    background:linear-gradient(180deg,transparent,rgba(5,4,8,.88));
+    font-size:clamp(.76rem,1.9vw,.86rem);color:var(--bone);letter-spacing:.04em;
+  }
+  .fig-n{
+    color:var(--acc,var(--gold-2));font-family:'Cinzel',Georgia,serif;font-weight:700;
+    margin-right:.5rem;letter-spacing:.14em;
+  }
+
+  /* info boxes */
+  .meta,.pw{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.8rem,2vw,1.1rem)}
+  .box{
+    background:rgba(9,8,13,.6);
+    border:1px solid rgba(212,175,55,.28);
+    padding:clamp(.9rem,2.2vw,1.2rem);text-align:left;
+  }
+  .box h3{
+    margin:0 0 .7rem;display:flex;align-items:center;gap:.55rem;
+    font-family:'Cinzel',Georgia,serif;font-weight:600;
+    font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);
+  }
+  .box h3::before{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex:none}
+  .box p{margin:0;font-size:clamp(.88rem,2.2vw,.98rem);color:var(--bone);line-height:1.7}
+  .box ul{list-style:none;margin:0;padding:0}
+  .box ul li{
+    position:relative;font-size:clamp(.86rem,2.15vw,.95rem);color:var(--bone);
+    line-height:1.65;padding-left:1.3rem;margin:0 0 .5rem;
+  }
+  .box ul li:last-child{margin-bottom:0}
+  .pros ul li::before{content:"+";position:absolute;left:0;top:0;color:var(--gold-2);font-weight:700}
+  .cons ul li::before{content:"−";position:absolute;left:0;top:0;color:#e08a8a;font-weight:700}
+  .chars li{padding-left:0}
+  .chars li b{color:var(--gold-2);font-weight:600}
+  .chars .cd{color:var(--ash)}
+  .role{border-color:rgba(212,175,55,.4)}
+
+  /* cover slide */
+  .cover{
+    min-height:clamp(430px,58vw,560px);
+    position:relative;overflow:hidden;flex-direction:column;
+    border:1px solid var(--gold-dim);
+    box-shadow:0 24px 70px rgba(0,0,0,.65);
+  }
+  .cover::before,.cover::after{
+    content:"";position:absolute;width:36px;height:36px;border:2px solid var(--gold);
+    z-index:2;pointer-events:none;
+  }
+  .cover::before{top:10px;left:10px;border-right:none;border-bottom:none}
+  .cover::after{bottom:10px;right:10px;border-left:none;border-top:none}
+  .cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cover-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,10,.55),rgba(7,7,10,.82) 62%,rgba(7,7,10,.94))}
+  .cover-body{
+    position:relative;z-index:1;margin:auto;text-align:center;
+    padding:clamp(2rem,6vw,3.4rem) clamp(1.2rem,4vw,3rem);
+    display:flex;flex-direction:column;align-items:center;gap:clamp(.9rem,2.4vw,1.3rem);
+  }
+  .cover-body h1{
+    margin:0;font-family:'Cinzel',Georgia,serif;font-weight:900;
+    font-size:clamp(1.9rem,8vw,3.8rem);letter-spacing:.12em;color:var(--gold-2);
+    text-shadow:0 0 44px rgba(212,175,55,.4), 0 8px 26px rgba(0,0,0,.75);
+  }
+  .subtitle{
+    margin:0;font-family:'Cinzel',Georgia,serif;font-weight:600;
+    color:var(--gold);letter-spacing:.4em;text-transform:uppercase;
+    font-size:clamp(.78rem,2.4vw,1.05rem);
+  }
+  .quote{
+    margin:0;max-width:52ch;color:var(--bone);font-style:italic;
+    font-size:clamp(1rem,2.6vw,1.18rem);line-height:1.8;
+  }
+  .qsrc{color:var(--ash);font-size:.85em;font-style:normal}
+  .chips{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+  .chip{
+    border:1px solid var(--gold-dim);padding:.5rem .95rem;
+    font-family:'Cinzel',Georgia,serif;font-weight:600;
+    font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);
+    background:rgba(9,8,13,.55);
+    clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);
+  }
+  .hint{margin:0;color:var(--ash);font-size:clamp(.82rem,2vw,.92rem);line-height:1.7}
+
+  /* purity seal */
+  .seal{
+    position:absolute;top:-40px;right:-14px;z-index:2;
+    transform:rotate(9deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));
+  }
+  .seal--in{top:16px;right:16px}
+  .seal__wax{
+    position:relative;z-index:1;width:64px;height:64px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#b02020,#6d0d0d 72%);
+    border:2px solid rgba(20,8,8,.65);
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;line-height:1;color:#e9c9a2;user-select:none;
+  }
+  .seal__ribbon{
+    position:absolute;top:44px;right:-8px;width:12px;height:52px;
+    background:linear-gradient(180deg,var(--blood),#3f0505);
+    transform:rotate(12deg);border:1px solid rgba(20,8,8,.5);
+  }
+
+  /* controls */
+  .controls{
+    display:flex;align-items:center;justify-content:center;
+    gap:clamp(1rem,3vw,1.6rem);margin:1.5rem 0 .5rem;
+  }
+  .nav-btn{
+    width:52px;height:52px;cursor:pointer;
+    font-family:'Cinzel',Georgia,serif;font-size:1.6rem;line-height:1;
+    color:var(--gold-2);background:rgba(212,175,55,.06);
+    border:1px solid var(--gold-dim);
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+    transition:background .25s,color .25s,filter .25s;
+  }
+  .nav-btn:hover{
+    color:#0a0a0a;background:linear-gradient(180deg,#f0d47a,#c9a23a);
+    filter:drop-shadow(0 0 7px rgba(240,212,122,.45));
+  }
+  .nav-btn:focus-visible{outline:2px dashed var(--gold-2);outline-offset:3px}
+  .counter{
+    font-family:'Cinzel',Georgia,serif;font-weight:600;
+    font-size:1.05rem;letter-spacing:.2em;color:var(--gold-2);
+  }
+  .counter .sep{color:var(--ash);margin:0 .6rem}
+  .kbd-hint{
+    text-align:center;color:#6e6857;font-style:italic;
+    font-size:.82rem;margin:0 0 1.6rem;
+  }
+
+  /* ---------- footer ---------- */
+  .footer{
+    position:relative;z-index:1;
+    padding:1.4rem clamp(1rem,4vw,2rem);text-align:center;
+    color:#6e6857;font-size:.78rem;line-height:1.8;letter-spacing:.06em;
+    border-top:1px solid rgba(212,175,55,.25);
+    background:linear-gradient(0deg,#08080c,#0a0a0f);
+  }
+  .footer p{margin:.15rem 0}
+
+  /* responsive */
+  @media (max-width:680px){
+    .meta,.pw{grid-template-columns:1fr}
+    .tagline{flex-basis:100%;order:3;text-align:left}
+    .band{aspect-ratio:16/11}
+    .cover{min-height:clamp(440px,125vw,560px)}
+  }
+  @media (min-width:1400px){ .band{aspect-ratio:21/9} }
+  @media (max-width:560px){
+    .topbar{justify-content:center}
+    .btn{padding:.55rem .95rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- shared aquila symbol -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="aquila" viewBox="0 0 120 48">
+    <g stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round">
+      <g id="wingL">
+        <path d="M50 20 Q30 4 4 8"/>
+        <path d="M50 26 Q28 14 6 20"/>
+        <path d="M50 32 Q30 26 10 34"/>
+      </g>
+      <use href="#wingL" transform="translate(120,0) scale(-1,1)"/>
+      <circle cx="60" cy="24" r="9"/>
+    </g>
+    <circle cx="56.6" cy="22" r="1.8" fill="currentColor"/>
+    <circle cx="63.4" cy="22" r="1.8" fill="currentColor"/>
+    <path d="M60 25.5 L58.4 28.4 L61.6 28.4 Z" fill="currentColor"/>
+    <path d="M58.6 30.6 L58.6 33 M60 31.2 L60 33.6 M61.4 30.6 L61.4 33"
+          stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M60 3 L61 6.5 L64.5 7.5 L61 8.5 L60 12 L59 8.5 L55.5 7.5 L59 6.5 Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="/" title="Империум">
+    <svg class="aquila" viewBox="0 0 120 48" role="img" aria-label="Аквила — двуглавый орёл Империума"><use href="#aquila"/></svg>
+    Империум
+  </a>
+  <nav class="nav" aria-label="Основная навигация">
+    {% if is_admin %}<a class="btn" href="/admin" title="Конклава — стирание граждан из списков">Конклава</a>{% endif %}
+    <a class="btn btn--blood is-active" href="/lor" aria-current="page">Фракции</a>
+    <a class="btn" href="/profile">Профиль</a>
+    <a class="btn" href="/logout">Выйти</a>
+    <a class="btn" href="/">Главная</a>
+  </nav>
+</header>
+
+<div class="page">
+  <div class="watermark" aria-hidden="true">
+    <svg viewBox="0 0 120 48"><use href="#aquila"/></svg>
+  </div>
+
+  <div class="content">
+    <header class="site-head">
+      <p class="kicker">Архив Империума</p>
+      <h1 class="site-title">Warhammer 40 000 <span>· фракции</span></h1>
+      <p class="site-sub">Карусель всех основных фракций сеттинга: символика, титульное место, ключевые персонажи, сильные и слабые стороны, роль в лоре.</p>
+    </header>
+
+    <nav class="chipnav" aria-label="Быстрый переход к фракции">
+      <button class="chip-btn active" data-i="0">Обзор</button><button class="chip-btn" data-i="1" style="--acc:#c9a23c">Империум</button><button class="chip-btn" data-i="2" style="--acc:#4f86ff">Космодесант</button><button class="chip-btn" data-i="3" style="--acc:#9aa15c">Гвардия</button><button class="chip-btn" data-i="4" style="--acc:#d1553a">Механикус</button><button class="chip-btn" data-i="5" style="--acc:#e05070">Сёстры</button><button class="chip-btn" data-i="6" style="--acc:#f0cf6e">Кустодес</button><button class="chip-btn" data-i="7" style="--acc:#a63b57">Хаос-десант</button><button class="chip-btn" data-i="8" style="--acc:#9b62e8">Демоны</button><button class="chip-btn" data-i="9" style="--acc:#58c7b8">Аэльдари</button><button class="chip-btn" data-i="10" style="--acc:#b0e04a">Друкари</button><button class="chip-btn" data-i="11" style="--acc:#2fe6a0">Некроны</button><button class="chip-btn" data-i="12" style="--acc:#6cbf45">Орки</button><button class="chip-btn" data-i="13" style="--acc:#e0a44a">Тау</button><button class="chip-btn" data-i="14" style="--acc:#d86393">Тираниды</button><button class="chip-btn" data-i="15" style="--acc:#9c6b8e">Генокрады</button><button class="chip-btn" data-i="16" style="--acc:#cd7f4e">Вотанн</button>
+    </nav>
+
+    <div class="carousel" id="carousel">
+      <div class="track" id="track">
+
+        <section class="slide cover" aria-label="Обложка">
+          <img class="cover-bg" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9f76c0d5c554.jpeg" alt="Эпичная битва в стиле гримдарк: золотой военачальник ведёт армии в бой">
+          <div class="cover-veil"></div>
+          <div class="seal seal--in" aria-hidden="true">
+            <div class="seal__ribbon"></div>
+            <div class="seal__wax">☠</div>
+          </div>
+          <div class="cover-body">
+            <p class="kicker">Фанатская шпаргалка по лору</p>
+            <h1>WARHAMMER 40 000</h1>
+            <p class="subtitle">Шпаргалка по фракциям</p>
+            <p class="quote">«Во мраке безжалостного будущего есть только война.»<span class="qsrc"> — зачин каждой книги сеттинга</span></p>
+            <div class="chips"><span class="chip">16 фракций</span><span class="chip">10 000 лет лора</span><span class="chip">1 галактика</span><span class="chip">0 покоя</span></div>
+            <p class="hint">Листайте карусель: стрелки «‹ ›», клавиши ← →, свайп или клик по имени фракции в строке меню.<br>Все 16 фракций — одна плитка на фракцию.</p>
+          </div>
+        </section>
+
+        <section class="slide" style="--acc:#c9a23c" aria-label="Империум Человечества">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M32 13 l-4.5 7.5 -6.5-2.5 -9 11.5 11-2 4 10 5-5.5 5 5.5 4-10 11 2 -9-11.5 -6.5 2.5 z"/><circle cx="26.5" cy="14.5" r="2.1"/><circle cx="37.5" cy="14.5" r="2.1"/><path d="M27 40 l-3.5 8 h17 l-3.5-8" fill="none"/></svg></div>
+              <div class="title-wrap">
+                <h2>Империум Человечества</h2>
+                <p class="en">Imperium of Man</p>
+              </div>
+              <p class="tagline">Миллион миров, один трон</p>
+            </header>
+            <p class="sym"><b>Символика.</b> Двуглавый орёл-аквила над черепом и щитом — знак власти Императора. Девиз «Император защищает» повторяется на броне, монетах и молитвах.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/20769aa36437.jpg" alt="Имперские полки со знамёнами атакуют среди готических руин" loading="lazy">
+              <figcaption><span class="fig-n">01</span> Имперская атака: полки, знамёна и готические руины — война Империума в лицах</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Священная Терра в Солнечной системе: столица и место Золотого Трона. Империум объединяет около миллиона обитаемых миров через Астрономикон и сеть астропатов.</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Император Человечества</b><span class="cd">— недвижный владыка на Золотом Троне уже десять тысяч лет</span></li><li><b>Малькадор Сигиллит</b><span class="cd">— серый кардинал Великого крестового похода, основатель первых тайных служб</span></li><li><b>Робаут Жиллиман</b><span class="cd">— воскресший примарх, лорд-коммандер Империума</span></li><li><b>Инквизитор Грегор Эйзенхорн</b><span class="cd">— легендарный охотник за ересью романов «Эйзенхорн»</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Практически неисчерпаемые ресурсы: миллиарды солдат, тысячи флотов и заводов</li><li>Военные машины на любую угрозу — от окопной гвардии до титанов</li><li>Фанатичная вера, скрепляющая миры лучше любого закона</li><li>Живучесть: пережил Ересь, расколы, нашествия ксенос и демонов</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Бюрократическая косность: Администратум тонет в бумагах веками</li><li>Техно-догматизм: наука почти не движется, знания теряются</li><li>Постоянные внутренние угрозы: ереси, культы, восстания, преступность</li><li>Империя едва управляема: связь миров хрупка, новости идут неделями</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>Центральная сила сеттинга и фон почти всех историй. Империум — тоталитарная антиутопия: чудовищный изнутри, но перед варпом, ксенос и демонами именно он остаётся щитом человечества. Трагический парадокс «бесчеловечной защиты человечества» — главный мотив вселенной.</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#4f86ff" aria-label="Космический Десант">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M17 15 v13 a15 15 0 0 0 30 0 v-13" fill="none" stroke-width="6" stroke-linecap="round"/></svg></div>
+              <div class="title-wrap">
+                <h2>Космический Десант</h2>
+                <p class="en">Space Marines / Adeptus Astartes</p>
+              </div>
+              <p class="tagline">Ангелы Смерти</p>
+            </header>
+            <p class="sym"><b>Символика.</b> Перевёрнутая омега Ультрамаринов, кровавая капля Кровавых Ангелов, волчья голова Космических Волков — у каждого ордена свой герб, общий знак — аквила.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3241bc7113af.jpg" alt="Ультрамарин в синей пауэр-броне на поле боя" loading="lazy">
+              <figcaption><span class="fig-n">02</span> Ультрамарин — орден-эталон: синяя броня, перевёрнутая омега, железная дисциплина</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Крепости-монастыри на родных мирах орденов: Макрагг (Ультрамарины), Баал (Кровавые Ангелы), Фенрис (Космические Волки), Калт (Тёмные Ангелы).</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Робаут Жиллиман</b><span class="cd">— примарх Ультрамаринов, воскрес после десяти тысяч лет сна</span></li><li><b>Данте</b><span class="cd">— древнейший живой десантник, регент Кровавых Ангелов</span></li><li><b>Логан Гримнар</b><span class="cd">— Великий Волк Фенриса, ярый защитник Империума</span></li><li><b>Лион Эль'Джонсон</b><span class="cd">— примарх Тёмных Ангелов, вернувшийся в галактику</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Сверхчеловеки: 19 генетических органов, сросшаяся с телом броня</li><li>Пауэр-броня и болтеры: один боец стоит отделения ополчения</li><li>Качество вместо количества: орден из ~1000 бойцов решает войны</li><li>Автономность: каждый орден — самообеспеченный флот-дом</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Крайне малочисленны, потери восполняются десятилетиями (гено-семя)</li><li>Риск Падения: Ересь показала, что половина легионов может предать</li><li>Догматизм и груз традиций мешают гибкости</li><li>Ошибки караются жестоко: ордена-отступники несут позор поколениями</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>«Лицо» франшизы: главные герои большинства романов, игр и моделей. Ересь Хоруса — предательство девяти легионов — фундамент всего лора. Астартес олицетворяют сразу величие и трагедию Империума: ангелы-защитники, созданные почти богами.</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#9aa15c" aria-label="Астра Милитарум">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M32 14 l3.4 7.6 8.3.8 -6.2 5.5 1.8 8.2 -7.3-4.4 -7.3 4.4 1.8-8.2 -6.2-5.5 8.3-.8 z" fill="none"/><path d="M17 48 q15 10 30 0" fill="none" stroke-linecap="round"/><path d="M21 44 q-2 5 2 9 M43 44 q2 5 -2 9" fill="none" stroke-linecap="round"/></svg></div>
+              <div class="title-wrap">
+                <h2>Астра Милитарум</h2>
+                <p class="en">Astra Militarum / Imperial Guard</p>
+              </div>
+              <p class="tagline">Миллиарды солдат, миллионы жертв</p>
+            </header>
+            <p class="sym"><b>Символика.</b> Аквила над лавровым венком и полковые знаки: Кадия, Криг, Валгалла, Талларн. Рядом всегда — фигура комиссара со знаками Комиссариата.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7f5f48e11948.jpg" alt="Солдаты Имперской Гвардии и танк «Леман Расс» наступают" loading="lazy">
+              <figcaption><span class="fig-n">03</span> Гвардия: пехота в фляк-броне и танки «Леман Расс» — война обычных людей</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Весь Империум: каждый мир поставляет полки. Легендарные «школы»: Кадия (мир-крепость у Ока Ужаса, разрушен в 999.M41), Криг (смертники-транчеры), Валгалла (ледяные полки), Талларн (пустынная пехота).</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Полковник-комиссар Ибрам Гаант</b><span class="cd">— герой «Призраков Гаанта» Дэна Абнетта</span></li><li><b>Комиссар Себастьян Яррик</b><span class="cd">— герой войн за Армагеддон, металлическая рука и глаз</span></li><li><b>Слай Марбо</b><span class="cd">— одиночка-диверсант, ходячая мем-легенда гвардии</span></li><li><b>Криговские транчеры</b><span class="cd">— полки-смертники, не знающие отступления</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Безграничные резервы: полки можно заменять вечно</li><li>Мощная техника: «Леман Расс», «Бэйнблейд», тяжёлая артиллерия</li><li>Универсальность: от окопной мясорубки до десантных штурмов</li><li>Комиссариат: дисциплина держится даже на грани паники</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Обычные люди против чудовищ: огромные потери почти неизбежны</li><li>Техника массовая и уязвимая против элитных фракций</li><li>Полная зависимость от логистики и морских путей</li><li>Страх и репрессии бьют по морали: комиссары часто «лечат» её пулей</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>История Империума глазами простых людей: миллионы безымянных погибших и отдельные герои вроде Гаанта и Яррика. Самая «человеческая» фракция сеттинга — романы о Призраках Гаанта и кригских транчерах сделали её фанатской любимицей.</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#d1553a" aria-label="Адептус Механикус">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><g><rect x="29.4" y="7.5" width="5.2" height="9" rx="1.4" transform="rotate(0 32 32)"/><rect x="29.4" y="7.5" width="5.2" height="9" rx="1.4" transform="rotate(45 32 32)"/><rect x="29.4" y="7.5" width="5.2" height="9" rx="1.4" transform="rotate(90 32 32)"/><rect x="29.4" y="7.5" width="5.2" height="9" rx="1.4" transform="rotate(135 32 32)"/><rect x="29.4" y="7.5" width="5.2" height="9" rx="1.4" transform="rotate(180 32 32)"/><rect x="29.4" y="7.5" width="5.2" height="9" rx="1.4" transform="rotate(225 32 32)"/><rect x="29.4" y="7.5" width="5.2" height="9" rx="1.4" transform="rotate(270 32 32)"/><rect x="29.4" y="7.5" width="5.2" height="9" rx="1.4" transform="rotate(315 32 32)"/></g><circle cx="32" cy="32" r="13.5" fill="none"/><circle cx="32" cy="32" r="6.5" fill="none"/><circle cx="29.6" cy="30.4" r="1.3" fill="currentColor" stroke="none"/><circle cx="34.4" cy="30.4" r="1.3" fill="currentColor" stroke="none"/><path d="M30 36.6 h4" stroke-linecap="round"/></svg></div>
+              <div class="title-wrap">
+                <h2>Адептус Механикус</h2>
+                <p class="en">Adeptus Mechanicus</p>
+              </div>
+              <p class="tagline">Знание — сила, храни его</p>
+            </header>
+            <p class="sym"><b>Символика.</b> Полузубчатое колесо с черепом —Cog Mechanicum, знак культа Омниссии. Красные мантии, механо-отростки и молитвы на бинарном коде.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/25eca027fa41.jpg" alt="Техножрецы Адептус Механикус в красных мантиях" loading="lazy">
+              <figcaption><span class="fig-n">04</span> Техножрецы: наука как религия, тело как механизм, Марс как вера</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Марс — кузница-мир и старший союзник Терры («двоедержание» Терры и Марса). Сотни кузнечных миров по галактике — от Люция до Агрипинаа — повторяют его обряды.</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Архимагоз Доминус Беллисарий Когл</b><span class="cd">— создатель примарис-десанта, воскресил Жиллимана</span></li><li><b>Магос Аркхан Лэнд</b><span class="cd">— археотехник, вернул Империуму технологии «Лэнда»</span></li><li><b>Фабрикатор-генерал Марса</b><span class="cd">— духовный и светский глава культа Омниссии</span></li><li><b>Скиитарии и сервиторы</b><span class="cd">— киборг-солдаты и перекроенные из трупов слуги</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Монополия на технологии: титаны, рыцари, скиитарии, сервиторы</li><li>Адепты-киборги не знают страха и сомнений (эмоции «отредактированы»)</li><li>Колоссальные мануфакторумы: армий и техники хватит на вечную войну</li><li>Союз с Империумом: обе стороны получают друг от друга всё необходимое</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Культ Омниссии догматичен: копирование вместо изобретения</li><li>Утраченные знания невосполнимы: каждая ошибка — навсегда</li><li>Отчуждённость от остального человечества: полурелигия, полурасизм</li><li>Запрет на ИИ («абоминабельную разумность») лишает лучших решений</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>Механикус объясняет главную загадку сеттинга: почему за десять тысяч лет технологии не продвинулись. Киборг-мистицизм — уникальная эстетика фракции. Ключевой сюжет: именно Когл создал примарис-десантников и воскресил Жиллимана перед Большим Разломом.</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#e05070" aria-label="Сёстры Битвы">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M32 9 c-4.5 8 -4.5 14 0 21 c4.5 -7 4.5 -13 0 -21 z" fill="none"/><path d="M28.5 25 q-11 -2 -11 8.5 q0 6.5 9 5.5 M35.5 25 q11 -2 11 8.5 q0 6.5 -9 5.5" fill="none"/><path d="M32 30 v10 M25 45 h14 M27 50 h10" fill="none" stroke-linecap="round"/></svg></div>
+              <div class="title-wrap">
+                <h2>Сёстры Битвы</h2>
+                <p class="en">Adepta Sororitas / Sisters of Battle</p>
+              </div>
+              <p class="tagline">Вера — наше оружие</p>
+            </header>
+            <p class="sym"><b>Символика.</b> Лилия (флёр-де-лис) — знак чистоты и мученичества, рядом аквила, пламя и череп. Чёрная броня с белыми и красными деталями.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/867d1575fe77.jpg" alt="Сёстры Битвы в чёрной пауэр-броне" loading="lazy">
+              <figcaption><span class="fig-n">05</span> Сёстры Битвы: болтеры, огнемёты и вера, которая работает буквально</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Монастыри-крепости Офелии VII (Конвент Санкторум и Конвент Приорис) и связь с Экклезиархией на Терре. Их вера — официальный культ Императора.</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Святая Целеста</b><span class="cd">— живая святая, воскресающая в час величайшей нужды</span></li><li><b>Аббатиса-санктум Морвенн Валь</b><span class="cd">— молодая глава Сороритас, несущая слово Императора</span></li><li><b>Канонессы-командирши</b><span class="cd">— главы великих орденов: Мученицы, Серого Сердца и других</span></li><li><b>Диалоги-иммоляторы</b><span class="cd">— сёстры-фламмейстеры, сжигающие ересь дотла</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Вера творит чудеса буквально: «акты веры» спасают в безнадёжный миг</li><li>Огнемёты, болтеры и экзорцизм в умелых женских руках</li><li>Железная дисциплина и готовность к мученичеству</li><li>Организация великих орденов с вековыми традициями</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Смертные женщины без генетических улучшений — брони мало, уязвимости много</li><li>Численность невелика: орденов на всю галактику немного</li><li>Зависимость от политики Экклезиархии и его интриг</li><li>Фанатизм слепит: еретиком объявляют легко, а проверить — некогда</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>Лицо религиозного фанатизма Империума: вера как оружие, утешение и причина сразу. Контраст фракции — хрупкие люди с огнемётами против демонов и ксенос, и они действительно выстоявают, потому что не сомневаются ни секунды.</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#f0cf6e" aria-label="Адептус Кустодес">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M32 9 q11 13 6.5 23.5 q-2.5 6 -6.5 8.5 q-4 -2.5 -6.5 -8.5 Q21 22 32 9 z" fill="none"/><path d="M32 25 q4.5 6.5 1.5 13 q-1.5 2.5 -1.5 -13 z" fill="currentColor" stroke="none"/></svg></div>
+              <div class="title-wrap">
+                <h2>Адептус Кустодес</h2>
+                <p class="en">Adeptus Custodes</p>
+              </div>
+              <p class="tagline">Тени золотого трона</p>
+            </header>
+            <p class="sym"><b>Символика.</b> Золотое пламя-факел и «Копья Императора» — знак личной стражи. Золотая броня без униформы: каждый доспех уникален.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6e40c66e6c44.png" alt="Кустодес в золотой броне с копьями-гард" loading="lazy">
+              <figcaption><span class="fig-n">06</span> Кустодес: золотая гвардия, созданная самим Императором</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Императорский дворец на Священной Терре — крепость, которую они охраняли без выходных десять тысяч лет. Только после Большого Разлома вышли в галактику.</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Капитан-генерал Траджанн Валорис</b><span class="cd">— нынешний глава Кустодес, реформатор после Разлома</span></li><li><b>Константин Валдор</b><span class="cd">— первый капитан-генерал, легенда Ереси Хоруса</span></li><li><b>Сёстры Безмолвия</b><span class="cd">— анти-психические воины-пустоты, сражающиеся рядом</span></li><li><b>Кустодес-трибуны</b><span class="cd">— старшие офицеры «Десяти тысяч», правая рука капитан-генерала</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Каждый Кустодес — уникальная работа Императора: боец уровня отделения</li><li>Лучшая экипировка галактики: копья-гард, щиты-ауспексы, гравициклы</li><li>Абсолютная верность: ни одного предательства за десять тысяч лет</li><li>Генетика высшего сорта: не «массовый продукт», как десант</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Численность — около десяти тысяч бойцов на весь Империум</li><li>Тысячелетия в Дворце: полевой опыт нарабатывался заново</li><li>Специализация «защита», а не завоевание: воевать в глубине не привыкли</li><li>Каждая потеря невосполнима: нового Кустодеса создают годами</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>Живая связь с Золотым веком: Кустодес помнят Императора живым и сами его «отцы-создатели». В романах о Ереси они — главные защитники Дворца; после Большого Разлома впервые за десять тысяч лет взяли в руки копья и вышли в галактику.</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#a63b57" aria-label="Хаоситский Десант">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><line x1="32.0" y1="23.0" x2="32.0" y2="7.0"/><path d="M35.7 5.7 L32.0 2.0 L28.3 5.7" fill="currentColor" stroke="none"/><line x1="38.4" y1="25.6" x2="49.7" y2="14.3"/><path d="M53.2 16.0 L53.2 10.8 L48.0 10.8" fill="currentColor" stroke="none"/><line x1="41.0" y1="32.0" x2="57.0" y2="32.0"/><path d="M58.3 35.7 L62.0 32.0 L58.3 28.3" fill="currentColor" stroke="none"/><line x1="38.4" y1="38.4" x2="49.7" y2="49.7"/><path d="M48.0 53.2 L53.2 53.2 L53.2 48.0" fill="currentColor" stroke="none"/><line x1="32.0" y1="41.0" x2="32.0" y2="57.0"/><path d="M28.3 58.3 L32.0 62.0 L35.7 58.3" fill="currentColor" stroke="none"/><line x1="25.6" y1="38.4" x2="14.3" y2="49.7"/><path d="M10.8 48.0 L10.8 53.2 L16.0 53.2" fill="currentColor" stroke="none"/><line x1="23.0" y1="32.0" x2="7.0" y2="32.0"/><path d="M5.7 28.3 L2.0 32.0 L5.7 35.7" fill="currentColor" stroke="none"/><line x1="25.6" y1="25.6" x2="14.3" y2="14.3"/><path d="M16.0 10.8 L10.8 10.8 L10.8 16.0" fill="currentColor" stroke="none"/></svg></div>
+              <div class="title-wrap">
+                <h2>Хаоситский Десант</h2>
+                <p class="en">Chaos Space Marines</p>
+              </div>
+              <p class="tagline">Смерть Лжецу-Императору!</p>
+            </header>
+            <p class="sym"><b>Символика.</b> Восьмиконечная звезда Хаоса и знаки девяти предательских легионов: Чёрный Легион, Пожиратели Миров, Тысяча Сынов, Стражи Смерти, Дети Императора.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/be72a2051b29.jpg" alt="Хаоситский десантник в шипастой броне со знаком Хаоса" loading="lazy">
+              <figcaption><span class="fig-n">07</span> Еретик-астартес: шипы, рога и звезда Хаоса — десять тысяч лет войны</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Око Ужаса — гигантский разлом в реальность, где еретики правят демоническими мирами. Второе пристанище — Водоворот (Maelstrom), менее знаменитый, но не менее тёмный.</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Абаддон Разрушитель</b><span class="cd">— вождь Чёрного Легиона и Чёрных Крестовых походов</span></li><li><b>Кхарн Предатель</b><span class="cd">— безумный чемпион Кхорна, рубит своих и чужих</span></li><li><b>Люциус Вечный</b><span class="cd">— дуэлянт Слаанеш, возрождается из тел своих убийц</span></li><li><b>Мортарион</b><span class="cd">— примарх Стражей Смерти, князь-демон Нургла</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Дары тёмных богов: мутации, демонические оружия, дары вечности</li><li>Ветераны Ереси: десять тысяч лет непрерывного боя</li><li>Ненависть как топливо: упорство, которого нет у верных Императору</li><li>Свобода: не скованы догмами Империума и его законами</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Раскол на легионы и банды: общее командование почти невозможно</li><li>Боги забирают больше, чем дают: судьба чемпиона страшна</li><li>Мутации лишают разума: многие стали зверями</li><li>Вечный дефицит: снаряжение, ремонт и рекруты — всё украдено</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>Главные антагонисты классического лора: Ересь Хоруса, когда девять легионов предали Императора, — центральное событие вселенной (цикл «The Horus Heresy» — десятки томов). До сих пор штурмуют Империум: 13-й Чёрный Крестовый поход Абаддона разрушил Кадию.</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#9b62e8" aria-label="Демоны Хаоса">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><line x1="32.0" y1="23.0" x2="32.0" y2="7.0"/><path d="M35.7 5.7 L32.0 2.0 L28.3 5.7" fill="currentColor" stroke="none"/><line x1="38.4" y1="25.6" x2="49.7" y2="14.3"/><path d="M53.2 16.0 L53.2 10.8 L48.0 10.8" fill="currentColor" stroke="none"/><line x1="41.0" y1="32.0" x2="57.0" y2="32.0"/><path d="M58.3 35.7 L62.0 32.0 L58.3 28.3" fill="currentColor" stroke="none"/><line x1="38.4" y1="38.4" x2="49.7" y2="49.7"/><path d="M48.0 53.2 L53.2 53.2 L53.2 48.0" fill="currentColor" stroke="none"/><line x1="32.0" y1="41.0" x2="32.0" y2="57.0"/><path d="M28.3 58.3 L32.0 62.0 L35.7 58.3" fill="currentColor" stroke="none"/><line x1="25.6" y1="38.4" x2="14.3" y2="49.7"/><path d="M10.8 48.0 L10.8 53.2 L16.0 53.2" fill="currentColor" stroke="none"/><line x1="23.0" y1="32.0" x2="7.0" y2="32.0"/><path d="M5.7 28.3 L2.0 32.0 L5.7 35.7" fill="currentColor" stroke="none"/><line x1="25.6" y1="25.6" x2="14.3" y2="14.3"/><path d="M16.0 10.8 L10.8 10.8 L10.8 16.0" fill="currentColor" stroke="none"/><ellipse cx="32" cy="32" rx="7.5" ry="4.6" fill="#0b0a0e" stroke="currentColor"/><circle cx="32" cy="32" r="1.9" fill="currentColor" stroke="none"/></svg></div>
+              <div class="title-wrap">
+                <h2>Демоны Хаоса</h2>
+                <p class="en">Chaos Daemons</p>
+              </div>
+              <p class="tagline">Варп принимает все формы</p>
+            </header>
+            <p class="sym"><b>Символика.</b> Знаки четырёх богов: руна Кхорна (кровь), глаз Тзинча (перемены), три круга Нургла (гниль), серп Слаанеш (избыток). Цвета: красный, синий, зелёный, розовый.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f5a4018a7399.jpg" alt="Орда демонов Хаоса вырывается из варпа" loading="lazy">
+              <figcaption><span class="fig-n">08</span> Демоны: сгустки варпа, принявшие форму ярости, хитрости, гнили или сладострастия</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Варп — океан хаотической энергии, порождённый эмоциями смертных. В его глубинах — личные царства богов; врата в реальность — Око Ужаса, Водоворот и Большой Разлом (Cicatrix Maledictum).</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Кхорн</b><span class="cd">— бог крови и ярости: «Кхорн не забирает, Кхорн отдаёт — топором»</span></li><li><b>Тзинч</b><span class="cd">— бог хитрости и магии, «владыка перемен», никогда не говорит правду целиком</span></li><li><b>Нургл</b><span class="cd">— бог гнили и отчаяния, «щедрый отец» всех болезней</span></li><li><b>Слаанеш</b><span class="cd">— бог избытка и наслаждения, родившийся от падения эльдаров</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Бессмертие: уничтоженный в реальности демон возрождается в варпе</li><li>Магия варпа: реальность гнётся под их волей</li><li>Безграничные формы и силы: от кровожадов до великих нечистых</li><li>После Большого Разлома варп сильнее, чем когда-либо</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Без эмоций смертных демоны не рождаются и слабеют</li><li>Вне варпа зависят от его «погоды» и веры жертв</li><li>Каждый бог ограничен своей сферой и не переносит чужие</li><li>Вера и чистота смертных способны отгонять и ранить их</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>Сверхъестественная угроза сеттинга и объяснение варпа, психики и «погоды галактики». Их вторжения меняют карту мира (Готическая война, падение Кадии, осада Баала). Показывают главный закон 40k: за материальным ужасом всегда скрывается духовный.</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#58c7b8" aria-label="Аэльдари">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M19 47 L32 11 L45 47 M24.5 34 h15" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 52 l3.5 5 -3.5 5 -3.5-5 z" fill="currentColor" stroke="none"/></svg></div>
+              <div class="title-wrap">
+                <h2>Аэльдари</h2>
+                <p class="en">Aeldari / Craftworld Eldar</p>
+              </div>
+              <p class="tagline">Умирающая раса, помнящая рассвет</p>
+            </header>
+            <p class="sym"><b>Символика.</b> Угловатые руны путей и душ, амулеты из костяной материи. Цвета миров-кораблей: бело-бирюзовые с алыми акцентами.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/967ddb99f137.jpg" alt="Аэльдари-воин в изящной броне с гребнем-шлемом" loading="lazy">
+              <figcaption><span class="fig-n">09</span> Аэльдари: изящество и скорбь — последние дети падшей империи</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Миры-корабли (крефтворлды) — гигантские костяные корабли-города, уплывающие от Слаанеш. Известные: Ультвэ (дом провидцев), Бие-Танн (воинственный), Ияден (торговый), Сайм-Ханн (дикий танец).</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Провидец Эльдрад Ультран</b><span class="cd">— глава Ультвэ, столетиями плетущий заговоры против тьмы</span></li><li><b>Феникс-лорд Асурмен</b><span class="cd">— первый воин Пути, учредитель аспектов войны</span></li><li><b>Иврейн</b><span class="cd">— глашатай Инниада, лидер Иннари — «нового пути» эльдаров</span></li><li><b>Аспекты войны</b><span class="cd">— воины Пути: клинки-бури, тёмные жнецы, пожарные драконы</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Мощнейшие психики: провидцы видят будущее и ломают реальность</li><li>Технологии Предтеч: костяная материя, порталы паутины, голо-поля</li><li>Мёртвые продолжают служить: призрачные воины из костяной материи</li><li>Дисциплина «путей»: воин, провидец, художник — мастер своего дела</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Раса на грани вымирания: рождений всё меньше</li><li>Слаанеш пожирает их души: мёртвые не находят покоя</li><li>Хрупкость: эльдар гибнет от одного попадания</li><li>Тирания судьбы: провидцы видят будущее заранее и теряют свободу</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>Трагедия древней цивилизации: когда-то хозяева галактики, теперь — беженцы, откладывающие свой конец. Хранители памяти о Войне в Небесах и о рождении Слаанеш — их падение объясняет полсети лора. Прототип «эльфов» сеттинга.</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#b0e04a" aria-label="Друкари">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="29" r="6" fill="currentColor" stroke="none"/><ellipse cx="32" cy="40" rx="4.6" ry="5.4" fill="currentColor" stroke="none"/><path d="M28 26 q-9 -5 -13 -13 M25 31 q-10 0 -15 3 M25 36 q-9 2 -12 10 M36 26 q9 -5 13 -13 M39 31 q10 0 15 3 M39 36 q9 2 12 10" fill="none" stroke-linecap="round"/></svg></div>
+              <div class="title-wrap">
+                <h2>Друкари</h2>
+                <p class="en">Drukhari / Dark Eldar</p>
+              </div>
+              <p class="tagline">Боль — единственная защита от Слаанеш</p>
+            </header>
+            <p class="sym"><b>Символика.</b> Шипастые руны боли и паутины, знаки кабалов (владетельных домов Комморрага). Чёрная броня с ядовито-зелёными линиями.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/72dfc1b1145d.jpg" alt="Друкари-рейдер в шипастой тёмной броне" loading="lazy">
+              <figcaption><span class="fig-n">10</span> Друкари: рейдеры из города без солнца, где боль заменяет душу</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Комморраг — бесконечный скрытый город в паутине (webway): миллионы связанных измерений, столица работорговли и искусства страдания.</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Асдрубаэль Вект</b><span class="cd">— верховный владыка Комморрага, поднявшийся из рабов</span></li><li><b>Уриэн Ракарт</b><span class="cd">— мастер Цитадели Истязаний, «хирург боли»</span></li><li><b>Лелит Гесперакс</b><span class="cd">— Королева Клинков, величайшая гладиаторша арен</span></li><li><b>Кабалы и ковены</b><span class="cd">— враждующие дома-кланы, плетущие интриги века</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Технологии боли: регенерация через чужие страдания, яды, агонайзеры</li><li>Самые быстрые корабли галактики: рейд-и-беги как образ жизни</li><li>Город-лабиринт в паутине: захватить Комморраг почти невозможно</li><li>Паутина даёт выход в любой мир Империума</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>«Голод» Слаанеш: без чужой боли души тёмных эльдаров увядают</li><li>Хрупкость: лёгкая броня, слабое тело — ошибка стоит жизни</li><li>Вечные интриги: каждый владыка ждёт ножа в спину</li><li>Паутина хрупка: прорывы демонов в Комморраг — кошмар города</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>Тёмное зеркало аэльдари: спасаясь от Слаанеш, они стали хуже демонов — цивилизация наслаждения, построенная на пытках. Показывают предельную жестокость сеттинга и постоянно угрожают окраинам Империума набегами за «материалом».</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#2fe6a0" aria-label="Некроны">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="17.5" r="9" fill="none" stroke-width="5"/><path d="M32 26.5 v26 M19.5 37 h25" fill="none" stroke-width="5" stroke-linecap="round"/></svg></div>
+              <div class="title-wrap">
+                <h2>Некроны</h2>
+                <p class="en">Necrons</p>
+              </div>
+              <p class="tagline">Древние пробуждаются</p>
+            </header>
+            <p class="sym"><b>Символика.</b> Анкх-подобные глифы династий и скарабей, линии живого металла с зелёным свечением. Пирамиды миров-гробниц.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e34cb597fbed.jpg" alt="Некрон-воин с глоу-зелёным гаусс-оружием" loading="lazy">
+              <figcaption><span class="fig-n">11</span> Некрон: скелет из живого металла, спавший шестьдесят миллионов лет</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Миры-гробницы по всей галактике, скрытые под поверхностью с эпохи Войны в Небесах. Родина некронтиров — мир под умирающей звездой; ныне династии борются за ядра пробуждения.</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Безмолвный Король Сарех</b><span class="cd">— последний король некронтиров, раскаявшийся в биотрансферансе</span></li><li><b>Повелитель Бурь Имотех</b><span class="cd">— гениальный стратег династии Саутек</span></li><li><b>Тразин Бесконечный</b><span class="cd">— коллекционер миров, существ и «экспонатов» истории</span></li><li><b>Ктан</b><span class="cd">— старшие звёздные боги, порабощённые некронами в осколках</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Живой металл некродермис: раны зарастают на глазах</li><li>Технологии Войны в Небесах: телепортация, фазовые лучи, контроль времени</li><li>Армии в стазисе: миллионы воинов ждут в идеальном состоянии</li><li>Бессмертие: тело восстанавливается, память хранится веками</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Биотрансферанс отнял души и приглушил разумы: низшие чины — полуавтоматы</li><li>Династии разобщены: от пробуждения до единства — световые годы</li><li>Варп им чужд: против психеров и демонов у них только физика</li><li>Многовековой сон повредил многие машины и программы</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>Древнейшая угроза сеттинга: 60 миллионов лет назад они воевали со Старыми — предками эльдаров и, возможно, создателями орков. Их пробуждение — сюжетная бомба, меняющая баланс сил. Эстетика «скелетов-терминаторов» с египетскими мотивами.</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#6cbf45" aria-label="Орки">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M13 27 q19 24 38 0" fill="none" stroke-linecap="round"/><path d="M23 33.5 l3.2 8.5 3.4-7.6 z" fill="currentColor" stroke="none"/><path d="M34.4 34.4 l3.4 7.6 3.2-8.5 z" fill="currentColor" stroke="none"/><path d="M18 15 l11 6.5 M46 15 l-11 6.5" fill="none" stroke-linecap="round"/></svg></div>
+              <div class="title-wrap">
+                <h2>Орки</h2>
+                <p class="en">Orks</p>
+              </div>
+              <p class="tagline">WAAAGH!</p>
+            </header>
+            <p class="sym"><b>Символика.</b> Клыкастые морды, грубые глифы-каракули и «красный быстрей» — орочья вера красит машины в боевые цвета. Чем громче крашено, тем злее едет.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a0025295e07a.jpg" alt="Орда орков с вождём в мега-броне" loading="lazy">
+              <figcaption><span class="fig-n">12</span> Орки: вождь в мега-броне и орда boyz — война как праздник</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Вся галактика: споры орков разносятся с рокс (астероиды-корабли) и халков. Настоящая «родина» неизвестна — орки, вероятно, древнее биооружие, созданное в Войне в Небесах.</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Газкулл Маг Урук Трака</b><span class="cd">— величайший вождь эпохи, готовит величайший WAAAGH!</span></li><li><b>Безумный Док Гротсник</b><span class="cd">— «хирург»-проповедник, пришивает больше, чем лечит</span></li><li><b>Нобзы и вожди</b><span class="cd">— крупнейшие орки: чем больше битв — тем больше нобз</span></li><li><b>Гретчины и гроты</b><span class="cd">— мелкие подхалимы: пушки-носильщики и кулисы</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Живучесть и плодовитость: споры восстанавливают орду из трупов</li><li>Гештальт-вера: орки коллективно меняют реальность (красное — быстрее)</li><li>Ничто не ломает боевой дух: для орков война — праздник</li><li>Приспособят любую технику: чем нелепее сборка, тем страшнее залп</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Нулевая организация: орда разваливается без врага или вождя</li><li>Междоусобицы убивают больше орков, чем враги</li><li>Технологии грязные и взрываются в руках</li><li>Тактика «вперёд!» проигрывает маневренным и хитрым противникам</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>Комическая и страшная стихия сеттинга: орки созданы для войны и счастливы этим. Их юмор смягчает гримдарк, а великие WAAAGH! — галактические катастрофы (войны за Армагеддон, походы Газкулла). Возможно, орки — неудачное оружие древних, которое пережило создателей.</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#e0a44a" aria-label="Империя Тау">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="39" r="13.5" fill="none"/><path d="M13 22.5 q19 -15 38 0" fill="none" stroke-linecap="round"/></svg></div>
+              <div class="title-wrap">
+                <h2>Империя Тау</h2>
+                <p class="en">T'au Empire</p>
+              </div>
+              <p class="tagline">Во имя Высшего Блага</p>
+            </header>
+            <p class="sym"><b>Символика.</b> Знак тау (круг с дугой над ним) и кастовые символы: огонь (воины), ветер (пилоты), вода (дипломаты), земля (труженики), этериальные (аун) — над всеми.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/de4ca3dbe70a.jpg" alt="Воины огня тау с импульсными винтовками" loading="lazy">
+              <figcaption><span class="fig-n">13</span> Воины огня: импульсные винтовки, дроны и вера в Высшее Благо</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Т'ау — родной мир империи на восточном пределе галактики. Три сферы экспансии: молодые колонии на фоне древних империй, но растут стремительно.</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Эфирный высший Аун'Ва</b><span class="cd">— духовный владыка, «голос Высшего Блага»</span></li><li><b>Командир Тенесол (Шадоусан)</b><span class="cd">— гений мобильной войны, ученица погибшего командира</span></li><li><b>Командир Дальновид (Фарсайт)</b><span class="cd">— отверг этериалов, правит анклавами и видел Хаос</span></li><li><b>Круты и веспиды</b><span class="cd">— присоединённые народы: кенгуру-наёмники и летающие союзники</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Стремительный прогресс: рельсотроны, экзоскелеты «кризис», боевые дроны</li><li>Идеология объединяет касты и чужие народы добровольно</li><li>Гармония каст: каждый на своём месте и счастлив этим</li><li>Дипломатия: присоединяют больше, чем завоёвывают</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Слабы в ближнем бою: физически слабее людей</li><li>Почти нет психиков: варп незнаком и смертельно опасен</li><li>Империя мала и молода: ресурсы ограничены</li><li>Слепая вера в этериалов: самые умные (как Фарсайт) начинают сомневаться</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>«Оптимистичная альтернатива» гримдарку: юная раса верит в прогресс и разум. Моральная дилемма сеттинга: Высшее Благо мягче Имперской истины, но и оно требует растворения личности. Через тау вселенная смотрит на себя со стороны.</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#d86393" aria-label="Тираниды">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M17 11 q11 17 4.5 42" fill="none" stroke-width="5" stroke-linecap="round"/><path d="M31.5 9 q11 19 4.5 46" fill="none" stroke-width="5" stroke-linecap="round"/><path d="M46 11 q11 17 4.5 42" fill="none" stroke-width="5" stroke-linecap="round"/></svg></div>
+              <div class="title-wrap">
+                <h2>Тираниды</h2>
+                <p class="en">Tyranids</p>
+              </div>
+              <p class="tagline">Всё живое будет съедено</p>
+            </header>
+            <p class="sym"><b>Символика.</b> След когтей и знаки флотов-ульев. Никакого металла: броня, оружие и техника Роя — живая биомасса с хитином.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d6b52511a45d.jpg" alt="Тиранид — монстр флота-улья" loading="lazy">
+              <figcaption><span class="fig-n">14</span> Тиранид: когти, хитин и голод — биомасса, идущая на обед</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Внегалактическое происхождение: флоты-ульи приходят из межгалактической тьмы. Знаменитые флоты: «Бегемот» (первый, разбит у Макрагга), «Кракен» (раскололся на осколки), «Левиафан» (главный ныне, дошёл до Баала).</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Повелитель Роя</b><span class="cd">— тактический гений Хайвмайнда, воплощается перед великими битвами</span></li><li><b>Норн-королевы</b><span class="cd">— матки флотов: рождают и адаптируют виды под угрозу</span></li><li><b>Флоты-ульи</b><span class="cd">— «Бегемот», «Кракен», «Левиафан» — персонажи сами по себе</span></li><li><b>Хайвмайнд</b><span class="cd">— единый разум Роя, чей «голод» чувствуют все провидцы</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Адаптация: поглощение ДНК делает следующую волну неуязвимой для вчерашнего оружия</li><li>Бесчисленность: миллиарды организмов на одну планету</li><li>Синапс-сеть: Рой управляется единым разумом без сомнений и паники</li><li>Всё тело — оружие: когти, кислота, споры, психические вопли</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Без синапс-существ орды деградируют в бесполезное зверьё</li><li>Десант кровав: миллионы гибнут при захвате орбит и высадке</li><li>Планеты после Роя мертвы на века: биомасса вычерпана</li><li>Хайвмайнд заметен психикам: провидцы чувствуют «голод» заранее</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>Экзистенциальная угроза «извне»: Рой — конец всех фракций, если доберётся до ядра галактики. Показывает ужас биологической войны: съеденные миры не возродятся. Первое появление («Бегемот») едва не сломало Ультрамаринов на Макрагге.</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#9c6b8e" aria-label="Культы Генокрадов">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="21" y="27" width="22" height="25" rx="8" fill="none"/><path d="M25.5 27 v-8.5 M30.5 27 v-12 M35.5 27 v-12 M40.5 27 v-8.5 M21 39 q-6 1.5 -5 7.5" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="39" rx="6.2" ry="3.6" fill="none"/><circle cx="32" cy="39" r="1.7" fill="currentColor" stroke="none"/></svg></div>
+              <div class="title-wrap">
+                <h2>Культы Генокрадов</h2>
+                <p class="en">Genestealer Cults</p>
+              </div>
+              <p class="tagline">Завтра — день Восхождения</p>
+            </header>
+            <p class="sym"><b>Символика.</b> «Рука с глазом» — знак Патриарха, тайные руны культа, нарисованные углём на шахтных стенах. Скромная спецодежда и культовые реликвии.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e2b7281c439a.jpg" alt="Неофиты-гибриды культа генокрадов" loading="lazy">
+              <figcaption><span class="fig-n">15</span> Неофиты-гибриды: рабочие, семьянин и чужие — четвёртое поколение</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Подземелья имперских миров: шахты, трущобы, техносоты. Заражённые миры есть по всему Империуму — культ растёт там, где люди забыты властью.</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Патриарх</b><span class="cd">— генокрад-прародитель, скрытый в глубине, вещает через культ</span></li><li><b>Магус</b><span class="cd">— гибрид четвёртого поколения-провидец, лидер культа</span></li><li><b>Аберранты</b><span class="cd">— сильнейшие мутанты: живой таран культа</span></li><li><b>Неофиты</b><span class="cd">— обманутые люди: рабочие, поверившие в «семью»</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Скрытность: поколения внедрения — культ годами ждёт сигнала</li><li>Саботаж ослабляет мир до прихода флота-улья</li><li>Вера сплачивает отверженных: у обездоленных появляется «семья»</li><li>Восстание синхронно с вторжением тиранидов: планету предают изнутри</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Без флота-улья культ — просто повстанцы без будущего</li><li>Мутации выдают: инквизиция выкуривает гнёзда огнём</li><li>В открытом бою культ проигрывает регулярной армии</li><li>Всё держится на Патриархе: убийство ломает всю сеть</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>«Пятая колонна» тиранидов и хоррор-сюжет: враг внутри, которого никто не видит. Показывают классовую тьму Империума: культы растут из нищих, рабочих и забытых. История культа — всегда трагедия обманутых, для которых «восхождение» — это обед для Роя.</p></div>
+          </article>
+        </section>
+        <section class="slide" style="--acc:#cd7f4e" aria-label="Лиги Вотанна">
+          <article class="card">
+            <header class="card-head">
+              <div class="badge"><svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M32 7 L52 32 L32 57 L12 32 z" fill="none"/><rect x="24.5" y="22" width="15" height="8.6" rx="1.6" fill="none"/><path d="M32 30.6 v14" fill="none" stroke-linecap="round"/></svg></div>
+              <div class="title-wrap">
+                <h2>Лиги Вотанна</h2>
+                <p class="en">Leagues of Votann</p>
+              </div>
+              <p class="tagline">Предки помнят всё</p>
+            </header>
+            <p class="sym"><b>Символика.</b> Руны кланов и Лиг, молоты и бороды, бронза и сталь. Каждый кин носит знак своего Лига и татуировки предков.</p>
+            <figure class="band">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8534574053bd.jpg" alt="Кин Вотанна в тяжёлой боевой броне с винтовкой" loading="lazy">
+              <figcaption><span class="fig-n">16</span> Кины Вотанна: крепкие, упрямые и вооружённые до зубов</figcaption>
+            </figure>
+            <div class="meta">
+              <div class="box"><h3>Титульное место</h3><p>Твердыни-комплексы в богатых рудных системах ядра галактики, пра-корабли и кин-флоты. Сердце каждого Лига — Ядро Вотанна: древний ИИ-«предок».</p></div>
+              <div class="box"><h3>Главные персонажи</h3><ul class="chars"><li><b>Ядра Вотаннов</b><span class="cd">— древние сверхкомпьютеры-«предки», хранящие опыт тысячелетий</span></li><li><b>Гримниры</b><span class="cd">— рунные жрецы, читающие волю предков</span></li><li><b>Ярлы и визири</b><span class="cd">— командиры кланов и флотов</span></li><li><b>Эйнхерий</b><span class="cd">— тяжёлая гвардия Лиг в силовых доспехах</span></li></ul></div>
+            </div>
+            <div class="pw">
+              <div class="box pros"><h3>Сильные стороны</h3><ul><li>Клоновое воспроизводство: раунды быстро восполняют потери</li><li>Древние ИИ-Ядра: опыт тысячелетий в каждом расчёте огня</li><li>Лучшая стрелковая пехота в плотном строю: термо- и плазма-оружие</li><li>Богатство: торгуют даже с орками и тау</li></ul></div>
+              <div class="box cons"><h3>Слабые стороны</h3><ul><li>Немногочисленны: Лиг десятки, и каждая мала</li><li>Ядра деградируют: перегрузка запросами медленно «сводит их с ума»</li><li>Консерватизм: традиция сильнее инновации</li><li>Жадность до ресурсов тянет Лиги в бесконечные войны</li></ul></div>
+            </div>
+            <div class="box role"><h3>Роль и место в произведении</h3><p>«Возвращённая» фракция: наследие классических «скватов» 1980-х, вернувшееся в игру в 2022 году. Торговцы и горняки гримдарка: доказательство, что не всё древнее знание погибло. Их существование ломает главный миф Империума — «мы одни».</p></div>
+          </article>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="nav-btn" id="prev" aria-label="Предыдущая фракция">‹</button>
+      <div class="counter"><span id="cur">01</span><span class="sep">/</span><span id="total">17</span></div>
+      <button class="nav-btn" id="next" aria-label="Следующая фракция">›</button>
+    </div>
+    <p class="kbd-hint">← → — клавиши, свайп — тоже работает</p>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>Ave Imperator. Да не угаснет свет Разума.</p>
+  <p>Фанатская страница по мотивам Warhammer 40,000. Warhammer 40,000 и все связанные товарные знаки принадлежат Games Workshop. Изображения подгружаются с внешнего CDN; права на них принадлежат их владельцам.</p>
+  <p>Романы, упомянутые в плитках: цикл «Ересь Хоруса», «Призраки Гаанта» Дэна Абнетта, «Эйзенхорн» Дэна Абнетта.</p>
+</footer>
+
+<script>
+(function(){
+  var track = document.getElementById('track');
+  var carousel = document.getElementById('carousel');
+  var slides = Array.prototype.slice.call(track.children);
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip-btn'));
+  var cur = document.getElementById('cur');
+  var i = 0;
+
+  function setHeight(){
+    var s = slides[i];
+    if (s) carousel.style.height = s.offsetHeight + 'px';
+  }
+  function go(n){
+    i = ((n % slides.length) + slides.length) % slides.length;
+    track.style.transform = 'translateX(' + (-i * 100) + '%)';
+    cur.textContent = ('0' + (i + 1)).slice(-2);
+    chips.forEach(function(c, k){ c.classList.toggle('active', k === i); });
+    var active = chips[i];
+    if (active && active.scrollIntoView) {
+      active.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+    }
+    setHeight();
+  }
+  document.getElementById('prev').addEventListener('click', function(){ go(i - 1); });
+  document.getElementById('next').addEventListener('click', function(){ go(i + 1); });
+  chips.forEach(function(c){ c.addEventListener('click', function(){ go(parseInt(c.dataset.i, 10)); }); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
+  });
+  var sx = null, sy = null, moved = false;
+  carousel.addEventListener('pointerdown', function(e){ sx = e.clientX; sy = e.clientY; moved = true; });
+  carousel.addEventListener('pointerup', function(e){
+    if (!moved) return; moved = false;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? i + 1 : i - 1);
+  });
+  window.addEventListener('resize', setHeight);
+  window.addEventListener('load', setHeight);
+  slides.forEach(function(s){
+    var im = s.querySelector('img');
+    if (im && !im.complete) im.addEventListener('load', setHeight);
+  });
+  go(0);
+})();
+</script>
+
+</body>
+</html> 

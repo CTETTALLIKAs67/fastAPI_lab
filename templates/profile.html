@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Личное дело гражданина Империума — профиль. Фанатская страница в стиле Warhammer 40,000.">
+<title>Профиль — Империум</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07070a;
+    --panel:#12101a;
+    --gold:#c9a23a;
+    --gold-2:#f0d47a;
+    --gold-dim:rgba(212,175,55,.45);
+    --blood:#8c1212;
+    --blood-2:#a81a1a;
+    --bone:#e9dfc7;
+    --ash:#9a917c;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:hidden}
+  body{
+    margin:0;
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif;
+    color:var(--bone);
+    background:
+      radial-gradient(1200px 620px at 50% -12%, rgba(212,175,55,.09), transparent 60%),
+      radial-gradient(900px 520px at 50% 118%, rgba(140,18,18,.12), transparent 62%),
+      var(--bg);
+    min-height:100vh;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:repeating-linear-gradient(45deg, rgba(212,175,55,.02) 0 2px, transparent 2px 7px);
+  }
+  ::selection{background:var(--gold);color:#0a0a0a}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:10;
+    display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap;
+    padding:.7rem clamp(1rem,3vw,2.2rem);
+    background:linear-gradient(180deg,#100e16 0%,#08080c 100%);
+    border-bottom:1px solid var(--gold-dim);
+    box-shadow:0 6px 24px rgba(0,0,0,.55);
+  }
+  .brand{
+    display:inline-flex;align-items:center;gap:.6rem;
+    color:var(--gold-2);text-decoration:none;
+    font-family:'Cinzel',Georgia,serif;font-weight:700;
+    font-size:clamp(.8rem,2vw,1.02rem);letter-spacing:.3em;text-transform:uppercase;
+  }
+  .brand .aquila{width:clamp(54px,9vw,86px);height:auto;flex:none}
+  .nav{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;justify-content:center}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;
+    padding:.6rem 1.3rem;cursor:pointer;
+    font-family:'Cinzel',Georgia,serif;font-weight:600;
+    font-size:clamp(.66rem,1.5vw,.8rem);letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold-2);background:rgba(212,175,55,.06);
+    border:1px solid var(--gold-dim);
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+    transition:background .25s,color .25s,filter .25s;
+  }
+  .btn:hover{
+    color:#0a0a0a;
+    background:linear-gradient(180deg,#f0d47a,#c9a23a);
+    filter:drop-shadow(0 0 7px rgba(240,212,122,.45));
+  }
+  .btn--blood{
+    color:#f3e6c8;
+    background:linear-gradient(180deg,var(--blood-2),#570a0a);
+    border-color:rgba(240,212,122,.75);
+  }
+  .btn--blood:hover{
+    color:#fff6df;
+    background:linear-gradient(180deg,#b81f1f,#6d0d0d);
+    filter:drop-shadow(0 0 8px rgba(168,26,26,.55));
+  }
+  .btn--lg{padding:.95rem 2.1rem;font-size:clamp(.78rem,2vw,.95rem);letter-spacing:.26em}
+  .btn.is-active{color:#0a0a0a;background:linear-gradient(180deg,#f0d47a,#c9a23a)}
+  .btn:focus-visible{outline:2px dashed var(--gold-2);outline-offset:3px}
+
+  /* ---------- main ---------- */
+  .main{
+    position:relative;z-index:1;
+    min-height:calc(100vh - 70px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(1.4rem,3.5vh,2.4rem);
+    padding:clamp(2.6rem,8vh,5rem) clamp(1rem,4vw,2rem);
+    text-align:center;overflow:hidden;
+  }
+  .main::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.55));
+  }
+  .watermark{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;color:var(--bone);opacity:.055;
+  }
+  .watermark svg{width:min(80vw,740px);height:auto}
+
+  .kicker{
+    position:relative;z-index:1;
+    display:flex;align-items:center;gap:.9rem;
+    font-family:'Cinzel',Georgia,serif;font-weight:600;
+    color:var(--gold);letter-spacing:.5em;text-transform:uppercase;
+    font-size:clamp(.6rem,1.6vw,.76rem);margin:0;
+  }
+  .kicker::before,.kicker::after{
+    content:"";width:clamp(28px,9vw,72px);height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold));
+  }
+  .kicker::after{transform:scaleX(-1)}
+
+  /* ---------- dossier panel ---------- */
+  .edict{
+    position:relative;z-index:1;margin:0;max-width:880px;width:100%;
+    padding:clamp(2rem,6vw,3.4rem) clamp(1.3rem,5vw,3.2rem);
+    background:linear-gradient(180deg,rgba(23,20,30,.93),rgba(11,10,16,.96));
+    border:1px solid var(--gold-dim);
+    box-shadow:0 24px 70px rgba(0,0,0,.65), inset 0 0 70px rgba(212,175,55,.05);
+  }
+  .edict::before,.edict::after{
+    content:"";position:absolute;width:36px;height:36px;border:2px solid var(--gold);
+  }
+  .edict::before{top:10px;left:10px;border-right:none;border-bottom:none}
+  .edict::after{bottom:10px;right:10px;border-left:none;border-top:none}
+
+  /* identity head */
+  .head{display:flex;align-items:center;gap:clamp(1.2rem,3vw,2rem);flex-wrap:wrap}
+  .avatar{width:clamp(96px,18vw,132px);height:auto;flex:none}
+  .head-text{flex:1;min-width:220px;text-align:left}
+  .id-rank{margin:0 0 .3rem;color:var(--ash);font-style:italic;font-size:clamp(.88rem,2vw,1rem);letter-spacing:.06em}
+  .id-name{
+    margin:0;font-family:'Cinzel',Georgia,serif;font-weight:700;
+    color:var(--gold-2);letter-spacing:.14em;text-transform:uppercase;
+    font-size:clamp(1.25rem,4vw,1.9rem);
+    text-shadow:0 0 22px rgba(212,175,55,.3);
+  }
+  .status{
+    margin:.6rem 0 0;display:inline-flex;align-items:center;gap:.55rem;
+    color:var(--ash);font-size:.92rem;letter-spacing:.08em;
+  }
+  .status::before{
+    content:"";width:8px;height:8px;border-radius:50%;flex:none;
+    background:#5a9e4a;box-shadow:0 0 8px rgba(90,158,74,.8);
+  }
+
+  /* sections */
+  .sec{padding:1.7rem 0 0;margin:1.7rem 0 0;border-top:1px solid rgba(212,175,55,.18);text-align:left}
+  .sec-title{
+    margin:0 0 1.1rem;display:flex;align-items:center;gap:.7rem;
+    font-family:'Cinzel',Georgia,serif;font-weight:600;
+    color:var(--gold);letter-spacing:.35em;text-transform:uppercase;
+    font-size:clamp(.66rem,1.8vw,.78rem);
+  }
+  .sec-title::before{
+    content:"";width:8px;height:8px;background:var(--gold);
+    transform:rotate(45deg);flex:none;
+  }
+
+  /* stat cards */
+  .stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:1rem;margin-bottom:1.7rem;
+  }
+  .stat{
+    border:1px solid rgba(212,175,55,.3);background:rgba(9,8,13,.6);
+    padding:1rem .9rem;text-align:center;
+  }
+  .stat b{
+    display:block;font-family:'Cinzel',Georgia,serif;font-weight:700;
+    color:var(--gold-2);font-size:clamp(1.15rem,3vw,1.5rem);letter-spacing:.08em;
+  }
+  .stat span{
+    display:block;margin-top:.35rem;color:var(--ash);
+    font-size:.72rem;font-family:'Cinzel',Georgia,serif;
+    letter-spacing:.24em;text-transform:uppercase;
+  }
+
+  /* loyalty bars */
+  .bar{margin:0 0 1.1rem}
+  .bar:last-child{margin-bottom:0}
+  .bar-row{
+    display:flex;justify-content:space-between;gap:1rem;
+    font-family:'Cinzel',Georgia,serif;font-weight:600;
+    font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);
+  }
+  .track{
+    height:10px;margin-top:.4rem;
+    background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.35);
+  }
+  .fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--blood),var(--gold));
+    box-shadow:0 0 10px rgba(240,212,122,.3);
+  }
+
+  /* two-column: data + medals */
+  .two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(1.4rem,4vw,2.4rem)}
+  .info{display:grid;grid-template-columns:max-content 1fr;gap:.6rem 1.4rem;margin:0;text-align:left}
+  .info dt{
+    font-family:'Cinzel',Georgia,serif;font-weight:600;
+    font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+    padding-top:.15rem;
+  }
+  .info dd{margin:0;font-size:1rem;line-height:1.5}
+  .badges{display:flex;flex-wrap:wrap;gap:.6rem}
+  .badge{
+    display:inline-flex;align-items:center;gap:.45rem;
+    border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.06);
+    padding:.45rem .8rem;
+    font-family:'Cinzel',Georgia,serif;font-weight:600;
+    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);
+  }
+  .note{margin:1.1rem 0 0;color:#6e6857;font-size:.82rem;font-style:italic}
+
+  /* campaign timeline */
+  .timeline{margin:0;padding:0 0 0 1.4rem;list-style:none;border-left:2px solid rgba(212,175,55,.35)}
+  .timeline li{position:relative;padding:.3rem 0 .55rem .3rem;line-height:1.6}
+  .timeline li::before{
+    content:"";position:absolute;left:-1.85rem;top:.8rem;
+    width:9px;height:9px;background:var(--gold);transform:rotate(45deg);
+  }
+  .tl-date{
+    font-family:'Cinzel',Georgia,serif;font-weight:700;
+    color:var(--gold-2);letter-spacing:.12em;margin-right:.7rem;white-space:nowrap;
+  }
+
+  /* actions */
+  .actions .cta{margin-top:.2rem}
+
+  /* purity seal */
+  .seal{
+    position:absolute;top:-40px;right:-14px;z-index:2;
+    transform:rotate(9deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));
+  }
+  .seal__wax{
+    position:relative;z-index:1;width:64px;height:64px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#b02020,#6d0d0d 72%);
+    border:2px solid rgba(20,8,8,.65);
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;line-height:1;color:#e9c9a2;user-select:none;
+  }
+  .seal__ribbon{
+    position:absolute;top:44px;right:-8px;width:12px;height:52px;
+    background:linear-gradient(180deg,var(--blood),#3f0505);
+    transform:rotate(12deg);border:1px solid rgba(20,8,8,.5);
+  }
+
+  /* ---------- footer ---------- */
+  .footer{
+    position:relative;z-index:1;
+    padding:1.4rem clamp(1rem,4vw,2rem);text-align:center;
+    color:#6e6857;font-size:.78rem;line-height:1.8;letter-spacing:.06em;
+    border-top:1px solid rgba(212,175,55,.25);
+    background:linear-gradient(0deg,#08080c,#0a0a0f);
+  }
+
+  @media (max-width:640px){
+    .two-col{grid-template-columns:1fr}
+    .info{grid-template-columns:1fr;gap:.15rem 0}
+    .info dt{margin-top:.7rem;padding-top:0}
+  }
+  @media (max-width:560px){
+    .topbar{justify-content:center}
+    .btn{padding:.55rem .95rem}
+    .btn--lg{padding:.85rem 1.5rem}
+    .seal{transform:rotate(9deg) scale(.78);top:-34px;right:-4px}
+    .head{justify-content:center}
+    .head-text{text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- shared aquila symbol -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="aquila" viewBox="0 0 120 48">
+    <g stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round">
+      <g id="wingL">
+        <path d="M50 20 Q30 4 4 8"/>
+        <path d="M50 26 Q28 14 6 20"/>
+        <path d="M50 32 Q30 26 10 34"/>
+      </g>
+      <use href="#wingL" transform="translate(120,0) scale(-1,1)"/>
+      <circle cx="60" cy="24" r="9"/>
+    </g>
+    <circle cx="56.6" cy="22" r="1.8" fill="currentColor"/>
+    <circle cx="63.4" cy="22" r="1.8" fill="currentColor"/>
+    <path d="M60 25.5 L58.4 28.4 L61.6 28.4 Z" fill="currentColor"/>
+    <path d="M58.6 30.6 L58.6 33 M60 31.2 L60 33.6 M61.4 30.6 L61.4 33"
+          stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M60 3 L61 6.5 L64.5 7.5 L61 8.5 L60 12 L59 8.5 L55.5 7.5 L59 6.5 Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="/" title="Империум">
+    <svg class="aquila" viewBox="0 0 120 48" role="img" aria-label="Аквила — двуглавый орёл Империума"><use href="#aquila"/></svg>
+    Империум
+  </a>
+  <nav class="nav" aria-label="Основная навигация">
+    {% if is_admin %}<a class="btn" href="/admin" title="Конклава — стирание граждан из списков">Конклава</a>{% endif %}
+    <a class="btn btn--blood" href="/lor">Фракции</a>
+    <a class="btn is-active" href="/profile" aria-current="page">Профиль</a>
+    <a class="btn" href="/logout">Выйти</a>
+    <a class="btn" href="/">Главная</a>
+  </nav>
+</header>
+
+<main class="main">
+  <div class="watermark" aria-hidden="true">
+    <svg viewBox="0 0 120 48"><use href="#aquila"/></svg>
+  </div>
+
+  <p class="kicker">Личное дело гражданина Империума</p>
+
+  <section class="edict">
+    <div class="seal" aria-hidden="true">
+      <div class="seal__ribbon"></div>
+      <div class="seal__wax">☠</div>
+    </div>
+
+    <div class="head">
+      <svg class="avatar" viewBox="0 0 96 96" role="img" aria-label="Портрет служащего Империума">
+        <circle cx="48" cy="48" r="45" fill="rgba(9,8,13,.8)" stroke="#c9a23a" stroke-width="2"/>
+        <circle cx="48" cy="48" r="38" fill="none" stroke="rgba(212,175,55,.35)" stroke-width="1"/>
+        <circle cx="48" cy="39" r="13" fill="none" stroke="#f0d47a" stroke-width="2"/>
+        <path d="M26 76 a22 22 0 0 1 44 0" fill="none" stroke="#f0d47a" stroke-width="2"/>
+      </svg>
+      <div class="head-text">
+        <p class="id-rank">{{ user.rank }} {{ user.regiment }}</p>
+        <h1 class="id-name">{{ user.callsign }}</h1>
+        <p class="status">На действительной службе</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2 class="sec-title">Служебные показатели</h2>
+      <div class="stats">
+        <div class="stat"><b>Абсолютная</b><span>Верность</span></div>
+        <div class="stat"><b>12 лет</b><span>Стаж службы</span></div>
+        <div class="stat"><b>3</b><span>Кампании</span></div>
+        <div class="stat"><b>14</b><span>Молитвы за день</span></div>
+      </div>
+      <div class="bar">
+        <div class="bar-row"><span>Верность</span><span>98%</span></div>
+        <div class="track"><div class="fill" style="width:98%"></div></div>
+      </div>
+      <div class="bar">
+        <div class="bar-row"><span>Боевой дух</span><span>84%</span></div>
+        <div class="track"><div class="fill" style="width:84%"></div></div>
+      </div>
+      <div class="bar">
+        <div class="bar-row"><span>Знание катехизисов</span><span>76%</span></div>
+        <div class="track"><div class="fill" style="width:76%"></div></div>
+      </div>
+      <div class="bar">
+        <div class="bar-row"><span>Меткость</span><span>63%</span></div>
+        <div class="track"><div class="fill" style="width:63%"></div></div>
+      </div>
+    </div>
+
+    <div class="sec two-col">
+      <div>
+        <h2 class="sec-title">Учётные данные</h2>
+        <dl class="info">
+          <dt>Вокс-канал</dt><dd id="voks">{{ user.email }}</dd>
+          <dt>Мир происхождения</dt><dd>Улей Примус, мир-улей</dd>
+          <dt>Зачислен в списки</dt><dd id="joined">{{ user.joined }}</dd>
+          <dt>Генокод</dt><dd>Проверен Апотекарьем — чист</dd>
+          <dt>Исповедание</dt><dd>Имперский культ</dd>
+          <dt>Роль в Империуме</dt><dd>{% if is_admin %}Администратор{% else %}Читатель — просмотр, без права изменений{% endif %}</dd>
+        </dl>
+      </div>
+      <div>
+        <h2 class="sec-title">Награды</h2>
+        <div class="badges">
+          <span class="badge">✠ Аквила доблести</span>
+          <span class="badge">✠ Знак меткости</span>
+          <span class="badge">✠ Ключ и щит Улья</span>
+        </div>
+        <p class="note">Награды заверены комиссаром полка и занесены в книгу деяний.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2 class="sec-title">Кампании</h2>
+      <ul class="timeline">
+        <li><span class="tl-date">102.M42</span>Зачислен в 3-ю роту, принесена присяга на верность Императору</li>
+        <li><span class="tl-date">103.M42</span>Оборона Улья Примус — культ варп-поклонников искоренён</li>
+        <li><span class="tl-date">107.M42</span>Зачистка гнездовых туннелей — награждён «Аквилой доблести»</li>
+        <li><span class="tl-date">112.M42</span>Отражение рейда еретиков на вокс-маяк Восточного купола</li>
+      </ul>
+    </div>
+
+    <div class="sec actions">
+      <h2 class="sec-title">Управление делом</h2>
+      <div class="cta">
+        <a class="btn btn--blood btn--lg" href="/logout">Выйти из системы</a>
+      </div>
+      <p class="note">Дело открыто только для просмотра: менять и создавать ничего нельзя.
+      Списками граждан правит Администратор в Конклаве.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  Ave Imperator. Да не угаснет свет Разума.<br>
+  Фанатская страница по мотивам Warhammer 40,000. Warhammer 40,000 и все связанные товарные знаки принадлежат Games Workshop.
+</footer>
+
+</body>
+</html> 

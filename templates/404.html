@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="404 — сигнал потерян в Варпе. Страница не найдена.">
+<title>404 — Потеряно в Варпе — Империум</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07070a;
+    --panel:#12101a;
+    --gold:#c9a23a;
+    --gold-2:#f0d47a;
+    --gold-dim:rgba(212,175,55,.45);
+    --blood:#8c1212;
+    --blood-2:#a81a1a;
+    --bone:#e9dfc7;
+    --ash:#9a917c;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:hidden}
+  body{
+    margin:0;
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif;
+    color:var(--bone);
+    background:
+      radial-gradient(1200px 620px at 50% -12%, rgba(212,175,55,.09), transparent 60%),
+      radial-gradient(900px 520px at 50% 118%, rgba(140,18,18,.12), transparent 62%),
+      var(--bg);
+    min-height:100vh;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:repeating-linear-gradient(45deg, rgba(212,175,55,.02) 0 2px, transparent 2px 7px);
+  }
+  ::selection{background:var(--gold);color:#0a0a0a}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:10;
+    display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap;
+    padding:.7rem clamp(1rem,3vw,2.2rem);
+    background:linear-gradient(180deg,#100e16 0%,#08080c 100%);
+    border-bottom:1px solid var(--gold-dim);
+    box-shadow:0 6px 24px rgba(0,0,0,.55);
+  }
+  .brand{
+    display:inline-flex;align-items:center;gap:.6rem;
+    color:var(--gold-2);text-decoration:none;
+    font-family:'Cinzel',Georgia,serif;font-weight:700;
+    font-size:clamp(.8rem,2vw,1.02rem);letter-spacing:.3em;text-transform:uppercase;
+  }
+  .brand .aquila{width:clamp(54px,9vw,86px);height:auto;flex:none}
+  .nav{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;justify-content:center}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;
+    padding:.6rem 1.3rem;cursor:pointer;
+    font-family:'Cinzel',Georgia,serif;font-weight:600;
+    font-size:clamp(.66rem,1.5vw,.8rem);letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold-2);background:rgba(212,175,55,.06);
+    border:1px solid var(--gold-dim);
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+    transition:background .25s,color .25s,filter .25s;
+  }
+  .btn:hover{
+    color:#0a0a0a;
+    background:linear-gradient(180deg,#f0d47a,#c9a23a);
+    filter:drop-shadow(0 0 7px rgba(240,212,122,.45));
+  }
+  .btn--blood{
+    color:#f3e6c8;
+    background:linear-gradient(180deg,var(--blood-2),#570a0a);
+    border-color:rgba(240,212,122,.75);
+  }
+  .btn--blood:hover{
+    color:#fff6df;
+    background:linear-gradient(180deg,#b81f1f,#6d0d0d);
+    filter:drop-shadow(0 0 8px rgba(168,26,26,.55));
+  }
+  .btn--lg{padding:.95rem 2.1rem;font-size:clamp(.78rem,2vw,.95rem);letter-spacing:.26em}
+  .btn:focus-visible{outline:2px dashed var(--gold-2);outline-offset:3px}
+
+  /* ---------- main ---------- */
+  .main{
+    position:relative;z-index:1;
+    min-height:calc(100vh - 70px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(1.4rem,3.5vh,2.4rem);
+    padding:clamp(2.6rem,8vh,5rem) clamp(1rem,4vw,2rem);
+    text-align:center;overflow:hidden;
+  }
+  .main::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.55));
+  }
+  .watermark{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;color:var(--bone);opacity:.055;
+  }
+  .watermark svg{width:min(80vw,740px);height:auto}
+
+  .kicker{
+    position:relative;z-index:1;
+    display:flex;align-items:center;gap:.9rem;
+    font-family:'Cinzel',Georgia,serif;font-weight:600;
+    color:var(--gold);letter-spacing:.5em;text-transform:uppercase;
+    font-size:clamp(.6rem,1.6vw,.76rem);margin:0;
+  }
+  .kicker::before,.kicker::after{
+    content:"";width:clamp(28px,9vw,72px);height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold));
+  }
+  .kicker::after{transform:scaleX(-1)}
+
+  /* the huge lost-in-the-warp code */
+  .code{
+    position:relative;z-index:1;margin:0;
+    font-family:'Cinzel',Georgia,serif;font-weight:900;
+    font-size:clamp(4.8rem,17vw,9.5rem);line-height:1;
+    color:var(--gold-2);letter-spacing:.1em;
+    text-shadow:
+      0 0 44px rgba(212,175,55,.4),
+      0 0 120px rgba(140,18,18,.35),
+      0 8px 26px rgba(0,0,0,.75);
+  }
+
+  /* ---------- error panel ---------- */
+  .edict{
+    position:relative;z-index:1;margin:0;max-width:880px;width:100%;
+    padding:clamp(2rem,6vw,3.4rem) clamp(1.3rem,5vw,3.2rem);
+    background:linear-gradient(180deg,rgba(23,20,30,.93),rgba(11,10,16,.96));
+    border:1px solid var(--gold-dim);
+    box-shadow:0 24px 70px rgba(0,0,0,.65), inset 0 0 70px rgba(212,175,55,.05);
+  }
+  .edict--err{max-width:680px}
+  .edict::before,.edict::after{
+    content:"";position:absolute;width:36px;height:36px;border:2px solid var(--gold);
+  }
+  .edict::before{top:10px;left:10px;border-right:none;border-bottom:none}
+  .edict::after{bottom:10px;right:10px;border-left:none;border-top:none}
+
+  .panel-title{
+    margin:0 0 .8rem;font-family:'Cinzel',Georgia,serif;font-weight:700;
+    color:var(--gold-2);letter-spacing:.16em;text-transform:uppercase;
+    font-size:clamp(1.1rem,3.2vw,1.55rem);
+    text-shadow:0 0 22px rgba(212,175,55,.3);
+  }
+  .err-text{
+    margin:0 0 1.9rem;color:var(--bone);
+    font-size:clamp(.98rem,2.4vw,1.14rem);line-height:1.8;
+  }
+
+  .cta{
+    position:relative;z-index:1;display:flex;gap:clamp(.8rem,2vw,1.4rem);
+    flex-wrap:wrap;justify-content:center;
+  }
+  .alt{margin:1.5rem 0 0;text-align:center;color:var(--ash);font-size:.95rem}
+  .alt a{
+    color:var(--gold-2);text-decoration:none;
+    border-bottom:1px solid var(--gold-dim);padding-bottom:1px;
+    transition:color .2s, filter .2s;
+  }
+  .alt a:hover{color:#fff6df;filter:drop-shadow(0 0 6px rgba(240,212,122,.5))}
+
+  /* purity seal */
+  .seal{
+    position:absolute;top:-40px;right:-14px;z-index:2;
+    transform:rotate(9deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));
+  }
+  .seal__wax{
+    position:relative;z-index:1;width:64px;height:64px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#b02020,#6d0d0d 72%);
+    border:2px solid rgba(20,8,8,.65);
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;line-height:1;color:#e9c9a2;user-select:none;
+  }
+  .seal__ribbon{
+    position:absolute;top:44px;right:-8px;width:12px;height:52px;
+    background:linear-gradient(180deg,var(--blood),#3f0505);
+    transform:rotate(12deg);border:1px solid rgba(20,8,8,.5);
+  }
+
+  /* ---------- footer ---------- */
+  .footer{
+    position:relative;z-index:1;
+    padding:1.4rem clamp(1rem,4vw,2rem);text-align:center;
+    color:#6e6857;font-size:.78rem;line-height:1.8;letter-spacing:.06em;
+    border-top:1px solid rgba(212,175,55,.25);
+    background:linear-gradient(0deg,#08080c,#0a0a0f);
+  }
+
+  @media (max-width:560px){
+    .topbar{justify-content:center}
+    .btn{padding:.55rem .95rem}
+    .btn--lg{padding:.85rem 1.5rem}
+    .seal{transform:rotate(9deg) scale(.78);top:-34px;right:-4px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- shared aquila symbol -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="aquila" viewBox="0 0 120 48">
+    <g stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round">
+      <g id="wingL">
+        <path d="M50 20 Q30 4 4 8"/>
+        <path d="M50 26 Q28 14 6 20"/>
+        <path d="M50 32 Q30 26 10 34"/>
+      </g>
+      <use href="#wingL" transform="translate(120,0) scale(-1,1)"/>
+      <circle cx="60" cy="24" r="9"/>
+    </g>
+    <circle cx="56.6" cy="22" r="1.8" fill="currentColor"/>
+    <circle cx="63.4" cy="22" r="1.8" fill="currentColor"/>
+    <path d="M60 25.5 L58.4 28.4 L61.6 28.4 Z" fill="currentColor"/>
+    <path d="M58.6 30.6 L58.6 33 M60 31.2 L60 33.6 M61.4 30.6 L61.4 33"
+          stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M60 3 L61 6.5 L64.5 7.5 L61 8.5 L60 12 L59 8.5 L55.5 7.5 L59 6.5 Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="/" title="Империум">
+    <svg class="aquila" viewBox="0 0 120 48" role="img" aria-label="Аквила — двуглавый орёл Империума"><use href="#aquila"/></svg>
+    Империум
+  </a>
+  <nav class="nav" aria-label="Основная навигация">
+  {% if user %}
+    {% if is_admin %}<a class="btn" href="/admin" title="Конклава — стирание граждан из списков">Конклава</a>{% endif %}
+    <a class="btn btn--blood" href="/lor">Фракции</a>
+    <a class="btn" href="/profile">Профиль</a>
+    <a class="btn" href="/logout">Выйти</a>
+    <a class="btn" href="/">Главная</a>
+  {% else %}
+    <a class="btn btn--blood" href="/register">Регистрация</a>
+    <a class="btn" href="/login">Логин</a>
+    <a class="btn" href="/">Главная</a>
+  {% endif %}
+  </nav>
+</header>
+
+<main class="main">
+  <div class="watermark" aria-hidden="true">
+    <svg viewBox="0 0 120 48"><use href="#aquila"/></svg>
+  </div>
+
+  <p class="kicker">Астропатический сигнал потерян</p>
+
+  <p class="code" aria-hidden="true">404</p>
+
+  <section class="edict edict--err">
+    <div class="seal" aria-hidden="true">
+      <div class="seal__ribbon"></div>
+      <div class="seal__wax">☠</div>
+    </div>
+
+    <h1 class="panel-title">Потеряно в Варпе</h1>
+    <p class="err-text">
+      Запрошенный путь растворился в варп-шторме. Возможно, демоны данных утащили
+      эту страницу, либо она никогда не существовала. Император ведёт счёт всем
+      потерям — и этой тоже. Будьте бдительны.
+    </p>
+
+    <div class="cta">
+      <a class="btn btn--lg" href="/">На главную</a>
+      {% if user %}
+      <a class="btn btn--blood btn--lg" href="/profile">Личное дело</a>
+      {% else %}
+      <a class="btn btn--blood btn--lg" href="/register">Регистрация</a>
+      {% endif %}
+    </div>
+    {% if user %}
+    <p class="alt">Заблудился в Варпе? Врата Империума всегда открыты для верных.</p>
+    {% else %}
+    <p class="alt">Или вернись в пропускной пункт — <a href="/login">войти в Империум</a></p>
+    {% endif %}
+  </section>
+</main>
+
+<footer class="footer">
+  Ave Imperator. Да не угаснет свет Разума.<br>
+  Фанатская страница по мотивам Warhammer 40,000. Warhammer 40,000 и все связанные товарные знаки принадлежат Games Workshop.
+</footer>
+
+</body>
+</html>
